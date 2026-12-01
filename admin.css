@@ -1,4 +1,4 @@
-/* css verze: 28.0 */
+/* css verze: 29.0 */
 /* kopírovací button pro statistiky */
 button.active-btn {
     background-color: #4CAF50;
@@ -108,3 +108,8 @@ button.active-btn {
   text-decoration: underline;
 }
 /* END zobrazení skladových zásob produktů END */
+/* skrýt kalendář který se nepoužívá */
+[aria-label="Kalendář"] {
+  display: none;
+}
+
