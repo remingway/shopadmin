@@ -1,10 +1,18 @@
-console.log("js verze 33.0.0");
+console.log("js verze 33.1.0");
 
 /* pokud je dark theme */ const isDark = document.body.classList.contains('theme-dark');
 
 /* procentuální sleva u akční ceny */
 
 const injectPercentageInput = () => {
+    const parsePrice = (val) => {
+        if (!val) return NaN;
+        const normalized = String(val)
+            .replace(/[\s\u00A0\u202F]/g, '') // odstraní běžné i nedělitelné mezery
+            .replace(',', '.');
+        return parseFloat(normalized);
+    };
+
     const actionPriceInputs = document.querySelectorAll('input[name^="actionPrice."]');
     
     actionPriceInputs.forEach((actionInput) => {
@@ -21,12 +29,12 @@ const injectPercentageInput = () => {
         percentInput.type = "text";
         percentInput.className = "numberField xs";
         percentInput.style.marginLeft = "6px";
-        percentInput.style.background = "#fff3a3";
+        percentInput.style.background = "#fff3a320";
         percentInput.placeholder = "%";
 
         const updatePercent = () => {
-            const act = parseFloat(actionInput.value.replace(',', '.'));
-            const std = parseFloat(standardInput.value.replace(',', '.'));
+            const act = parsePrice(actionInput.value);
+            const std = parsePrice(standardInput.value);
             
             if (!std || isNaN(act)) {
                 percentInput.value = "";
@@ -43,8 +51,8 @@ const injectPercentageInput = () => {
                 return;
             }
 
-            const disc = parseFloat(rawValue.replace("%", ""));
-            const std = parseFloat(standardInput.value.replace(',', '.'));
+            const disc = parseFloat(rawValue.replace("%", "").replace(',', '.'));
+            const std = parsePrice(standardInput.value);
             
             if (isNaN(disc) || !std) return;
             
