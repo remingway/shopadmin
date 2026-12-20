@@ -1,39 +1,23 @@
-/* css verze: 29.0 */
+/* css verze: 30.0 */
 /* kopírovací button pro statistiky */
+
 button.active-btn {
     background-color: #4CAF50;
     color: white;
   }
 #chart, #chart-legend {display: none;} /* statistiky bez koláče */
+
+/* END kopírovací button pro statistiky END */
 /* poznámka u objednávky */
+
 .preview-item.preview-item-note span{
-	white-space: pre-line;
+    white-space: pre-line;
 }
 .small-6{
-	width: auto;
-}
-/* END poznámka u objednávky END */
-/* pokladna */
-.cashdesk-products-listing .product div{
-	height: auto !important;
-}
-.cashdesk-products-listing .product{
-	margin: 2px 0;
-	display: inline-table;
-}
-.cashdesk-product-description{
-	width: 100%;
-	height: 60px;
-}
-.cashdesk-product-image{
-	padding: 1px 0;	
-	width: 100%;
-}
-.cashdesk-product-image img{
-	width: auto;
+    width: auto;
 }
 
-/* END pokladna END */
+/* END poznámka u objednávky END */
 /* zobrazení skladových zásob produktů */
 
 #produktyContainer {
@@ -107,9 +91,17 @@ button.active-btn {
 .produkty-row a:hover {
   text-decoration: underline;
 }
+
 /* END zobrazení skladových zásob produktů END */
-/* skrýt kalendář který se nepoužívá */
-[aria-label="Kalendář"] {
-  display: none;
+/* posunutí řádků v levém menu aby neposkakovali */
+
+.navigation__link.navigation__link--122.navigation__link--hasSubmenu.jsTriggerSubmenu:not(.navigation__link--active),
+.navigation__link.navigation__link--154.navigation__link--hasSubmenu.jsTriggerSubmenu:not(.navigation__link--active),
+.navigation__link.navigation__link--153,
+.navigation__link.navigation__link--1070{
+  margin-bottom: 36px !important;
 }
 
+/* END posunutí řádků v levém menu aby neposkakovali END */                                                                                                                    
+                                                                                                                                            
+                                                                                                                                 
