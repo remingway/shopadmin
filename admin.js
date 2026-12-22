@@ -1,4 +1,4 @@
-console.log("js verze 33.1.0");
+console.log("js verze 33.2.0");
 
 /* pokud je dark theme */ const isDark = document.body.classList.contains('theme-dark');
 
@@ -1268,6 +1268,7 @@ if (location.href.includes("/admin/objednavky-detail")) {
 
 /* END doplatek generování QR kódů END */
 /* tlačítko pro admin notifikace */
+
 (() => {
     const sourceItem = document.querySelector(".headerNavigation__item--notifications");
     const targetItem = document.querySelector(".headerNavigation__item--university");
@@ -1293,9 +1294,8 @@ if (location.href.includes("/admin/objednavky-detail")) {
         adminNotifButton.setAttribute("aria-label", "Admin notifikace");
         adminNotifButton.style.color = "black";
 
-        // Volitelně: odstranění počítadla, pokud ho u tohoto tlačítka nechceš
-        // const counter = adminNotifButton.querySelector(".js-notificationsCounter");
-        // if (counter) counter.remove();
+         const counter = adminNotifButton.querySelector(".js-notificationsCounter");
+         if (counter) counter.remove();
 
         // Tvůj event listener
         adminNotifButton.addEventListener("click", (e) => {
@@ -1322,4 +1322,5 @@ if (location.href.includes("/admin/objednavky-detail")) {
     // Vložení před .headerNavigation__item--university
     targetItem.parentNode.insertBefore(clonedItem, targetItem);
 })();
+
 /* END tlačítko pro admin notifikace END */
