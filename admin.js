@@ -1,4 +1,4 @@
-console.log("js verze 34.1.0");
+console.log("js verze 34.2.0");
 
 /* pokud je dark theme */ const isDark = document.body.classList.contains('theme-dark');
 
@@ -555,6 +555,46 @@ if (location.href.includes("/admin/prehled-objednavek/")) {
 }
 
 /* END zvýraznění přehazování objednávek do odesláno a tisk END */
+/* progress bar */
+
+window.addEventListener("message", function (e) {
+    if (e.origin !== "https://admin.artyrium.cz") return;
+    if (!e.data || e.data.typ !== "progress-vyska") return;
+
+    var iframe = document.querySelector("#progress-vyroby iframe");
+    if (iframe) iframe.style.height = e.data.vyska + "px";
+});
+(function () {
+    function vlozProgress() {
+        if (document.getElementById("progress-vyroby")) return;
+
+        var tabs = document.querySelector(".tabs-dashboard");
+        if (!tabs) return;
+        var puvodni = tabs.closest(".section");
+        if (!puvodni) return;
+
+        var sekce = document.createElement("div");
+        sekce.id = "progress-vyroby";
+        sekce.className = "section section-1 section--no-space";
+        sekce.style.marginBottom = "20px";
+
+        var okno = document.createElement("div");
+        okno.className = "ui-widget ui-widget-content ui-corner-all";
+        okno.style.cssText = "padding:10px;";
+
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://admin.artyrium.cz/";
+        iframe.title = "Průběh výroby";
+        iframe.style.cssText = "display:block;width:100%;height:650px;border:0;";
+
+        okno.appendChild(iframe);
+        sekce.appendChild(okno);
+        puvodni.parentNode.insertBefore(sekce, puvodni);
+    }
+		vlozProgress();
+})();
+
+/* END progress bar END */
 /* zobrazení skladových zásob produktů na /admin/ */
 
 const csvUrl = "https://www.artyrium.cz/export/products.csv?patternId=11&partnerId=14&hash=fb37ca04338a033910bb58806735dfd92f8abe968e8d7c8f83c3bbc2ed58f6b2";
@@ -1324,42 +1364,3 @@ if (location.href.includes("/admin/objednavky-detail")) {
 })();
 
 /* END tlačítko pro admin notifikace END */
-/* progress bar */
-window.addEventListener("message", function (e) {
-    if (e.origin !== "https://admin.artyrium.cz") return;
-    if (!e.data || e.data.typ !== "progress-vyska") return;
-
-    var iframe = document.querySelector("#progress-vyroby iframe");
-    if (iframe) iframe.style.height = e.data.vyska + "px";
-});
-(function () {
-    function vlozProgress() {
-        if (document.getElementById("progress-vyroby")) return;
-
-        var tabs = document.querySelector(".tabs-dashboard");
-        if (!tabs) return;
-        var puvodni = tabs.closest(".section");
-        if (!puvodni) return;
-
-        var sekce = document.createElement("div");
-        sekce.id = "progress-vyroby";
-        sekce.className = "section section-1 section--no-space";
-        sekce.style.marginBottom = "20px";
-
-        var okno = document.createElement("div");
-        okno.className = "ui-widget ui-widget-content ui-corner-all";
-        okno.style.cssText = "padding:10px;";
-
-        var iframe = document.createElement("iframe");
-        iframe.src = "https://admin.artyrium.cz/";
-        iframe.title = "Průběh výroby";
-        iframe.style.cssText = "display:block;width:100%;height:650px;border:0;";
-
-        okno.appendChild(iframe);
-        sekce.appendChild(okno);
-        puvodni.parentNode.insertBefore(sekce, puvodni);
-    }
-		vlozProgress();
-})();
-
-/* END progress bar END */
