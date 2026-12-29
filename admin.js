@@ -1,4 +1,4 @@
-console.log("js verze 34.3.0");
+console.log("js verze 34.4.0");
 
 /* pokud je dark theme */ const isDark = document.body.classList.contains('theme-dark');
 
@@ -1331,20 +1331,19 @@ window.addEventListener("message", function (e) {
     if (!e.data || e.data.typ !== "progress-vyska") return;
 
     var iframe = document.querySelector("#progress-vyroby iframe");
-    if (iframe) iframe.style.height = e.data.vyska + "px";
+    if (iframe) iframe.style.height = (e.data.vyska + 20) + "px";
+    console.log(e.data);
 });
 (function () {
     function vlozProgress() {
         if (document.getElementById("progress-vyroby")) return;
 
-        var tabs = document.querySelector(".tabs-dashboard");
-        if (!tabs) return;
-        var puvodni = tabs.closest(".section");
-        if (!puvodni) return;
+        var target = document.querySelector("#produktyDashboardSection");
+        if (!target) return;
 
         var sekce = document.createElement("div");
         sekce.id = "progress-vyroby";
-        sekce.className = "section section-1 section--no-space";
+        sekce.className = "section section--no-space";
         sekce.style.marginBottom = "20px";
 
         var okno = document.createElement("div");
@@ -1358,9 +1357,9 @@ window.addEventListener("message", function (e) {
 
         okno.appendChild(iframe);
         sekce.appendChild(okno);
-        puvodni.parentNode.insertBefore(sekce, puvodni);
+        target.parentNode.insertBefore(sekce, target);
     }
-		vlozProgress();
+        vlozProgress();
 })();
 
 /* END progress bar END */
