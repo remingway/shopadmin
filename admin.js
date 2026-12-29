@@ -1,4 +1,4 @@
-console.log("js verze 34.0.0");
+console.log("js verze 34.1.0");
 
 /* pokud je dark theme */ const isDark = document.body.classList.contains('theme-dark');
 
@@ -1348,7 +1348,7 @@ window.addEventListener("message", function (e) {
 
         var okno = document.createElement("div");
         okno.className = "ui-widget ui-widget-content ui-corner-all";
-        okno.style.cssText = "padding:10px;background:#fff;";
+        okno.style.cssText = "padding:10px;";
 
         var iframe = document.createElement("iframe");
         iframe.src = "https://admin.artyrium.cz/";
