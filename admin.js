@@ -1244,7 +1244,7 @@ if (location.href.includes("/admin/objednavky-detail")) {
 }
 
 /* END doplatek generování QR kódů END */
-/* tlačítko pro admin notifikace */
+/* tlačítko pro admin notifikace
 
 (() => {
     const sourceItem = document.querySelector(".headerNavigation__item--notifications");
@@ -1299,7 +1299,7 @@ if (location.href.includes("/admin/objednavky-detail")) {
     targetItem.parentNode.insertBefore(clonedItem, targetItem);
 })();
 
-/* END tlačítko pro admin notifikace END */
+END tlačítko pro admin notifikace END */
 /* progress bar */
 
 window.addEventListener("message", function (e) {
