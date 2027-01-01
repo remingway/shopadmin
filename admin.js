@@ -1,4 +1,4 @@
-console.log("js verze 34.6.0");
+console.log("js verze 34.7.0");
 
 /* pokud je dark theme */ const isDark = document.body.classList.contains('theme-dark');
 
@@ -162,7 +162,7 @@ if (location.href.includes("/admin/prehled-objednavek/")) {
                 var hue = startHue + (endHue - startHue) * t;
 
                 cell.style.backgroundColor = `hsl(${hue.toFixed(1)},100%, 50%, 0.3)`;
-                //cell.style.color: isDark ? "#fff" : "#000";
+                cell.style.color = isDark ? "#fff" : "#000";
             }
         });
     }, 200);
