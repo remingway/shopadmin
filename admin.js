@@ -1,4 +1,4 @@
-console.log("js verze 34.7.0");
+console.log("js verze 34.8.0");
 
 /* pokud je dark theme */ const isDark = document.body.classList.contains('theme-dark');
 
@@ -992,8 +992,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
 
         if (!link.textContent.includes("nevyzvednutá dobírka")) return;
 
-        console.log("Kliknuto na email 'nevyzvednutá dobírka - upozornění'");
-
         setTimeout(function () {
             var iframe = document.getElementById("description_ifr");
 
@@ -1014,8 +1012,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
                 var p = paragraphs[i];
 
                 if (p.innerText.includes("Číslo účtu")) {
-                    console.log("Platební údaje nalezeny");
-
                     var accMatch = p.innerText.match(/Číslo účtu:\s*([0-9\/\-]+)/);
                     var vsMatch = p.innerText.match(/Variabilní symbol platby:\s*([0-9]+)/);
                     var amountMatch = p.innerText.match(/Částka:\s*([0-9]+)/);
@@ -1037,11 +1033,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
                 console.error("Částka nenalezena");
                 return;
             }
-
-            console.log("Účet:", accountRaw);
-            console.log("VS:", vs);
-            console.log("Částka z textu:", amountFromText);
-
             // převod na IBAN
             function accountToIBAN(account) {
                 let parts = account.split("/");
@@ -1080,8 +1071,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
 
             var iban = accountToIBAN(accountRaw);
 
-            console.log("Vypočtený IBAN:", iban);
-
             var expectedIBAN = "CZ2420100000002802963940";
 
             if (iban !== expectedIBAN) {
@@ -1091,8 +1080,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
 
                 return;
             }
-
-            console.log("IBAN kontrola OK");
 
             // QR generátor
             function generateQR(amount) {
@@ -1127,7 +1114,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
                     '<img src="' + qrURL2 + '" style="padding:15px;background:white;width:105px;height:105px;">';
             }
 
-            console.log("QR kódy vloženy");
         }, 1000);
     });
 }
@@ -1142,8 +1128,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
         if (!link) return;
 
         if (!link.textContent.includes("Doplatek objednávky")) return;
-
-        console.log("Kliknuto na email 'Doplatek objednávky'");
 
         setTimeout(function () {
             var iframe = document.getElementById("description_ifr");
@@ -1165,7 +1149,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
                 var p = paragraphs[i];
 
                 if (p.innerText.includes("Číslo účtu")) {
-                    console.log("Platební údaje nalezeny");
 
                     var accMatch = p.innerText.match(/Číslo účtu:\s*([0-9\/\-]+)/);
                     var vsMatch = p.innerText.match(/Variabilní symbol platby:\s*([0-9]+)/);
@@ -1188,10 +1171,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
                 console.error("Částka nenalezena");
                 return;
             }
-
-            console.log("Účet:", accountRaw);
-            console.log("VS:", vs);
-            console.log("Částka z textu:", amountFromText);
 
             // převod na IBAN
             function accountToIBAN(account) {
@@ -1231,7 +1210,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
 
             var iban = accountToIBAN(accountRaw);
 
-            console.log("Vypočtený IBAN:", iban);
 
             var expectedIBAN = "CZ2420100000002802963940";
 
@@ -1243,7 +1221,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
                 return;
             }
 
-            console.log("IBAN kontrola OK");
 
             // QR generátor
             function generateQR(amount) {
@@ -1261,7 +1238,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
             } else {
                 qrTarget1.innerHTML =
                     '<img src="' + qrURL1 + '" style="padding:15px;background:white;width:105px;height:105px;">';
-                console.log("QR kód vložen");
             }
         }, 1000);
     });
@@ -1275,7 +1251,6 @@ if (location.href.includes("/admin/objednavky-detail")) {
     const targetItem = document.querySelector(".headerNavigation__item--university");
 
     if (!sourceItem || !targetItem) {
-        console.log("není");
         return;
     }
 
@@ -1333,7 +1308,6 @@ window.addEventListener("message", function (e) {
 
     var iframe = document.querySelector("#progress-vyroby iframe");
     if (iframe) iframe.style.height = (e.data.vyska + 20) + "px";
-    console.log(e.data);
 });
 (function () {
     function vlozProgress() {
